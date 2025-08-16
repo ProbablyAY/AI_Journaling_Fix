@@ -1,0 +1,1098 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Kalam:wght@300;400;700&display=swap');
+
+.App {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.App::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    /* Notebook lines with neon glow */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 27px,
+      rgba(0, 212, 255, 0.1) 27px,
+      rgba(0, 212, 255, 0.1) 28px,
+      transparent 28px,
+      transparent 55px
+    ),
+    /* Vertical margin line */
+    linear-gradient(
+      90deg,
+      transparent 79px,
+      rgba(255, 119, 198, 0.15) 79px,
+      rgba(255, 119, 198, 0.15) 81px,
+      transparent 81px
+    ),
+    /* Ambient gradients */
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.App::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    /* More floating dots */
+    radial-gradient(circle at 15% 25%, rgba(0, 212, 255, 0.4) 1px, transparent 1px),
+    radial-gradient(circle at 85% 15%, rgba(255, 119, 198, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 25% 75%, rgba(120, 119, 198, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 75% 85%, rgba(0, 212, 255, 0.2) 1px, transparent 1px),
+    radial-gradient(circle at 45% 35%, rgba(255, 119, 198, 0.2) 1px, transparent 1px),
+    radial-gradient(circle at 65% 55%, rgba(120, 119, 198, 0.2) 1px, transparent 1px),
+    radial-gradient(circle at 35% 65%, rgba(0, 212, 255, 0.2) 1px, transparent 1px);
+  background-size: 100px 100px, 150px 150px, 120px 120px, 180px 180px, 90px 90px, 140px 140px, 110px 110px;
+  pointer-events: none;
+  z-index: 2;
+  animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-10px);
+  }
+}
+
+.cyber-container {
+  position: relative;
+  background: rgba(15, 15, 35, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(120, 119, 198, 0.2);
+  border-radius: 16px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.cyber-card {
+  background: linear-gradient(135deg, rgba(30, 30, 60, 0.9) 0%, rgba(20, 20, 40, 0.9) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(120, 119, 198, 0.3);
+  border-radius: 12px;
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.cyber-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(120, 119, 198, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  border-color: rgba(120, 119, 198, 0.5);
+}
+
+.cyber-card-left::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #00d4ff 0%, #7877c6 100%);
+  border-radius: 12px 0 0 12px;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+.cyber-card-right::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #ff77c6 0%, #7877c6 100%);
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 0 15px rgba(255, 119, 198, 0.5);
+}
+
+.video-container {
+  background: linear-gradient(135deg, rgba(30, 30, 60, 0.9) 0%, rgba(20, 20, 40, 0.9) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(120, 119, 198, 0.3);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00d4ff 0%, #ff77c6 100%);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+.cyber-text-primary {
+  color: #e2e8f0;
+}
+
+.cyber-text-secondary {
+  color: #a0aec0;
+}
+
+.cyber-text-accent {
+  color: #7877c6;
+}
+
+.cyber-text-neon {
+  color: #00d4ff;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.neon-border {
+  border: 1px solid rgba(0, 212, 255, 0.5);
+  box-shadow: 
+    0 0 10px rgba(0, 212, 255, 0.2),
+    inset 0 0 10px rgba(0, 212, 255, 0.1);
+}
+
+.neon-glow {
+  box-shadow: 
+    0 0 20px rgba(0, 212, 255, 0.3),
+    0 0 40px rgba(0, 212, 255, 0.1);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #7877c6 0%, #00d4ff 50%, #ff77c6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pulse-animation {
+  animation: cyberpulse 2s infinite;
+}
+
+@keyframes cyberpulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 15px rgba(0, 212, 255, 0.2);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 30px rgba(0, 212, 255, 0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in-left {
+  animation: slideInLeft 1s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-right {
+  animation: slideInRight 1s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.writing-animation {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #00d4ff;
+  animation: typing 3s steps(40, end), blink 1s infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.cyber-button-primary {
+  background: linear-gradient(135deg, #7877c6 0%, #5a67d8 100%);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-button-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.cyber-button-primary:hover::before {
+  left: 100%;
+}
+
+.cyber-button-primary:hover {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 25px rgba(120, 119, 198, 0.4),
+    0 0 20px rgba(120, 119, 198, 0.3);
+}
+
+.cyber-button-secondary {
+  background: transparent;
+  color: #00d4ff;
+  border: 2px solid rgba(0, 212, 255, 0.5);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.cyber-button-secondary:hover {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: #00d4ff;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 25px rgba(0, 212, 255, 0.3),
+    0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.cyber-input {
+  background: rgba(30, 30, 60, 0.8);
+  border: 1px solid rgba(120, 119, 198, 0.3);
+  color: #e2e8f0;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.cyber-input:focus {
+  border-color: #00d4ff;
+  box-shadow: 
+    0 0 0 3px rgba(0, 212, 255, 0.1),
+    0 0 15px rgba(0, 212, 255, 0.2);
+  background: rgba(30, 30, 60, 0.9);
+}
+
+.cyber-input::placeholder {
+  color: #6b7280;
+}
+
+.modern-font {
+  font-family: 'Inter', sans-serif;
+}
+
+.tech-font {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.mono-font {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.nav-hover:hover {
+  background: rgba(120, 119, 198, 0.15);
+  border-left: 3px solid #7877c6;
+  transition: all 0.3s ease;
+}
+
+.nav-active {
+  background: linear-gradient(90deg, rgba(120, 119, 198, 0.2) 0%, rgba(0, 212, 255, 0.1) 100%);
+  border-left: 3px solid #00d4ff;
+  color: #00d4ff;
+}
+
+.stats-card {
+  background: linear-gradient(135deg, rgba(120, 119, 198, 0.1) 0%, rgba(0, 212, 255, 0.05) 100%);
+  border: 1px solid rgba(120, 119, 198, 0.2);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+  transform: scale(1.02);
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+.pricing-card {
+  background: linear-gradient(135deg, rgba(30, 30, 60, 0.9) 0%, rgba(20, 20, 40, 0.9) 100%);
+  border: 1px solid rgba(120, 119, 198, 0.3);
+  border-radius: 16px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #7877c6, #00d4ff, #ff77c6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pricing-card:hover::before {
+  opacity: 1;
+}
+
+.pricing-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(120, 119, 198, 0.2);
+  border-color: rgba(0, 212, 255, 0.5);
+}
+
+.popular-badge {
+  background: linear-gradient(135deg, #ff77c6 0%, #7877c6 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-gradient {
+  background: linear-gradient(180deg, rgba(15, 15, 35, 0.95) 0%, rgba(26, 26, 46, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  position: relative;
+  min-height: 200vh; /* Extended to ensure it covers long pages */
+}
+
+.sidebar-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 200vh; /* Extended to match parent */
+  background: linear-gradient(180deg, rgba(10, 10, 25, 0.8) 0%, rgba(20, 20, 35, 0.9) 100%);
+  z-index: -1;
+}
+
+.floating-mic {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 8px 32px rgba(255, 107, 107, 0.4),
+    0 0 0 0 rgba(255, 107, 107, 0.7);
+  transition: all 0.3s ease;
+}
+
+.floating-mic.recording {
+  background: linear-gradient(135deg, #ff3838 0%, #ff1744 100%);
+  animation: recordingPulse 1.5s infinite;
+}
+
+@keyframes recordingPulse {
+  0% {
+    box-shadow: 
+      0 8px 32px rgba(255, 107, 107, 0.4),
+      0 0 0 0 rgba(255, 107, 107, 0.7);
+  }
+  50% {
+    box-shadow: 
+      0 8px 32px rgba(255, 107, 107, 0.6),
+      0 0 0 20px rgba(255, 107, 107, 0.2);
+  }
+  100% {
+    box-shadow: 
+      0 8px 32px rgba(255, 107, 107, 0.4),
+      0 0 0 30px rgba(255, 107, 107, 0);
+  }
+}
+
+.transcript-card {
+  background: linear-gradient(135deg, rgba(30, 30, 60, 0.95) 0%, rgba(20, 20, 50, 0.95) 100%);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 12px;
+  backdrop-filter: blur(15px);
+}
+
+.mobile-hidden {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .mobile-hidden {
+    display: none;
+  }
+  
+  .App::before {
+    background-image: 
+      radial-gradient(circle at 50% 100%, rgba(120, 119, 198, 0.08) 0%, transparent 50%);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 15, 35, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7877c6 0%, #00d4ff 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6366f1 0%, #0ea5e9 100%);
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(0, 212, 255, 0.3);
+  color: #ffffff;
+}
+
+.glitch-text {
+  position: relative;
+  color: #00d4ff;
+  animation: glitch 2s infinite;
+}
+
+@keyframes glitch {
+  0%, 90%, 100% {
+    transform: translateX(0);
+  }
+  10% {
+    transform: translateX(-2px);
+  }
+  20% {
+    transform: translateX(2px);
+  }
+  30% {
+    transform: translateX(-1px);
+  }
+}
+
+/* Light Mode = Notebook Paper Theme */
+.light-mode {
+  /* Notebook paper colors */
+  --bg-primary: #fefdf7;
+  --bg-secondary: #fdfcf3;
+  --bg-tertiary: #fbf9f0;
+  --bg-paper: #fefdf7;
+  
+  /* Handwritten text colors */
+  --text-primary: #2c3e50;
+  --text-secondary: #7f8c8d;
+  --text-accent: #e74c3c;
+  --text-neon: #c0392b;
+  
+  /* Paper textures */
+  --card-bg: #fefdf7;
+  --card-border: rgba(52, 73, 94, 0.1);
+  --paper-lines: rgba(52, 73, 94, 0.08);
+  
+  /* Sidebar - like a notebook cover */
+  --sidebar-bg: linear-gradient(180deg, rgba(139, 69, 19, 0.1) 0%, rgba(160, 82, 45, 0.05) 100%);
+  --sidebar-overlay: linear-gradient(180deg, rgba(222, 184, 135, 0.3) 0%, rgba(245, 222, 179, 0.2) 100%);
+}
+
+.light-mode {
+  background: var(--bg-paper);
+  font-family: 'Kalam', cursive;
+}
+
+.light-mode .cyber-bg {
+  background: var(--bg-paper) !important;
+  background-image: 
+    linear-gradient(transparent 24px, var(--paper-lines) 25px, var(--paper-lines) 26px, transparent 27px),
+    linear-gradient(90deg, transparent 79px, #e74c3c 80px, #e74c3c 81px, transparent 82px);
+  background-size: 100% 30px, 100% 100%;
+  background-attachment: local;
+}
+
+.light-mode .cyber-container {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  box-shadow: 0 2px 4px rgba(52, 73, 94, 0.1) !important;
+}
+
+.light-mode .cyber-card {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  box-shadow: 0 2px 4px rgba(52, 73, 94, 0.1) !important;
+  position: relative;
+}
+
+.light-mode .cyber-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(transparent 24px, var(--paper-lines) 25px, var(--paper-lines) 26px, transparent 27px);
+  background-size: 100% 30px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.light-mode .cyber-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.light-mode .cyber-text-primary {
+  color: var(--text-primary) !important;
+  font-family: 'Kalam', cursive !important;
+  font-weight: 600 !important;
+}
+
+.light-mode .cyber-text-secondary {
+  color: var(--text-secondary) !important;
+  font-family: 'Kalam', cursive !important;
+  font-weight: 400 !important;
+}
+
+.light-mode .cyber-text-accent {
+  color: var(--text-accent) !important;
+  font-family: 'Kalam', cursive !important;
+  font-weight: 600 !important;
+}
+
+.light-mode .cyber-text-neon {
+  color: var(--text-neon) !important;
+  font-family: 'Kalam', cursive !important;
+  font-weight: 700 !important;
+}
+
+.light-mode .sidebar-gradient {
+  background: var(--sidebar-bg) !important;
+  backdrop-filter: none !important;
+  border-right: 3px solid #8b4513 !important;
+}
+
+.light-mode .sidebar-gradient::before {
+  background: var(--sidebar-overlay) !important;
+}
+
+.light-mode .cyber-button-primary {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%) !important;
+  border: 1px solid #c0392b !important;
+  font-family: 'Kalam', cursive !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 4px rgba(231, 76, 60, 0.3) !important;
+  color: white !important;
+}
+
+.light-mode .cyber-button-primary:hover {
+  background: linear-gradient(135deg, #c0392b 0%, #a93226 100%) !important;
+  box-shadow: 0 4px 8px rgba(231, 76, 60, 0.4) !important;
+}
+
+.light-mode .cyber-button-secondary {
+  background: transparent !important;
+  border: 2px solid var(--text-secondary) !important;
+  color: var(--text-secondary) !important;
+  font-family: 'Kalam', cursive !important;
+  font-weight: 500 !important;
+}
+
+.light-mode .cyber-button-secondary:hover {
+  background: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--text-primary) !important;
+}
+
+.light-mode .tech-font {
+  font-family: 'Kalam', cursive !important;
+  font-weight: 700 !important;
+}
+
+.light-mode .modern-font {
+  font-family: 'Kalam', cursive !important;
+  font-weight: 400 !important;
+}
+
+.light-mode .gradient-text {
+  background: linear-gradient(135deg, #e74c3c 0%, #8b4513 50%, #2c3e50 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  font-family: 'Kalam', cursive !important;
+  font-weight: 700 !important;
+}
+
+/* Fix main background and body */
+.light-mode body {
+  background: var(--bg-paper) !important;
+}
+
+.light-mode .App {
+  background: var(--bg-paper) !important;
+  min-height: 100vh;
+}
+
+/* Light Mode Specific Color Fixes - Keep Original Colors, Just Make Solid */
+
+/* Fix button text - make black instead of gray */
+.light-mode button {
+  color: #2c3e50 !important;
+}
+
+.light-mode .cyber-button-primary {
+  color: white !important; /* Keep primary buttons white text */
+}
+
+/* Fix purple badges - keep purple but make solid */
+.light-mode .bg-purple-500\/20 {
+  background: #a855f7 !important; /* Solid purple instead of transparent */
+  color: white !important;
+  border: 1px solid #a855f7 !important;
+}
+
+.light-mode .border-purple-500\/30 {
+  border-color: #a855f7 !important;
+}
+
+.light-mode .text-purple-300 {
+  color: white !important; /* White text on solid purple background */
+}
+
+/* Fix red badges - keep red but make solid */
+.light-mode .bg-red-500\/20 {
+  background: #ef4444 !important; /* Solid red instead of transparent */
+  color: white !important;
+  border: 1px solid #ef4444 !important;
+}
+
+.light-mode .border-red-500\/30 {
+  border-color: #ef4444 !important;
+}
+
+.light-mode .text-red-300 {
+  color: white !important; /* White text on solid red background */
+}
+
+/* Fix cyan badges - keep cyan but make solid */
+.light-mode .bg-cyan-500\/20 {
+  background: #06b6d4 !important; /* Solid cyan instead of transparent */
+  color: white !important;
+  border: 1px solid #06b6d4 !important;
+}
+
+.light-mode .border-cyan-500\/30 {
+  border-color: #06b6d4 !important;
+}
+
+/* Fix blue badges - keep blue but make solid */
+.light-mode .bg-blue-500\/20 {
+  background: #3b82f6 !important; /* Solid blue instead of transparent */
+  color: white !important;
+  border: 1px solid #3b82f6 !important;
+}
+
+.light-mode .border-blue-500\/30 {
+  border-color: #3b82f6 !important;
+}
+
+/* Fix green badges - keep green but make solid */
+.light-mode .bg-green-500\/20 {
+  background: #22c55e !important; /* Solid green instead of transparent */
+  color: white !important;
+  border: 1px solid #22c55e !important;
+}
+
+.light-mode .border-green-500\/30 {
+  border-color: #22c55e !important;
+}
+
+/* Fix orange badges - keep orange but make solid */
+.light-mode .bg-orange-500\/20 {
+  background: #f97316 !important; /* Solid orange instead of transparent */
+  color: white !important;
+  border: 1px solid #f97316 !important;
+}
+
+.light-mode .border-orange-500\/30 {
+  border-color: #f97316 !important;
+}
+
+/* Fix profile name - make black */
+.light-mode .profile-name,
+.light-mode span {
+  color: #2c3e50 !important;
+}
+
+/* Fix navigation text */
+.light-mode .nav-hover {
+  color: #2c3e50 !important;
+}
+
+.light-mode .nav-hover:hover {
+  color: #e74c3c !important;
+}
+
+/* Make all text in cards readable */
+.light-mode .cyber-card span:not(.badge):not([class*="badge"]),
+.light-mode .cyber-card p,
+.light-mode .cyber-card div:not(.badge):not([class*="badge"]) {
+  color: #2c3e50 !important;
+}
+
+/* Keep accent text as red */
+.light-mode .cyber-text-accent,
+.light-mode .cyber-text-neon {
+  color: #e74c3c !important;
+}
+
+/* Light Mode Pricing Cards Styling */
+.light-mode .pricing-card {
+  background: var(--card-bg) !important;
+  border: 2px solid rgba(52, 73, 94, 0.2) !important;
+  color: #2c3e50 !important;
+}
+
+/* Light Mode - Best Value Plan - Gold Outline Only (No Fill) */
+.light-mode .pricing-card[data-plan="Standard"] {
+  border: 3px solid #f59e0b !important; /* Gold border */
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3) !important; /* Gold glow */
+  background: var(--card-bg) !important; /* Keep paper background, no gold fill */
+  position: relative;
+}
+
+/* All pricing cards in light mode */
+.light-mode .pricing-card .card-header,
+.light-mode .pricing-card .card-content {
+  background: transparent !important;
+}
+
+/* Pricing card text styling for light mode */
+.light-mode .pricing-card h3,
+.light-mode .pricing-card .tech-font,
+.light-mode .pricing-card .card-title {
+  color: #2c3e50 !important;
+}
+
+.light-mode .pricing-card .gradient-text {
+  background: linear-gradient(135deg, #e74c3c 0%, #8b4513 50%, #2c3e50 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.light-mode .pricing-card ul li,
+.light-mode .pricing-card p {
+  color: #2c3e50 !important;
+}
+
+/* Light Mode - Enhanced Best Value badge to match dark mode design */
+.light-mode .bg-gradient-to-r.from-green-500.to-emerald-500 {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important; /* Green gradient like dark mode */
+  color: white !important;
+  font-weight: 700 !important;
+  border: 1px solid #059669 !important;
+  padding: 6px 16px !important;
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Light Mode - Most Popular badge enhancement to match dark mode */
+.light-mode .popular-badge {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  border: 1px solid #dc2626 !important;
+  padding: 4px 12px !important;
+  border-radius: 9999px !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Dark Mode - Best Value Plan - Neon Blue Outline */
+.pricing-card[data-plan="Standard"] {
+  border: 3px solid #00d4ff !important; /* Neon blue border */
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.4), 0 0 50px rgba(0, 212, 255, 0.2) !important; /* Neon blue glow */
+  position: relative;
+}
+
+.pricing-card[data-plan="Standard"]::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(45deg, #00d4ff, #0ea5e9, #00d4ff, #0ea5e9);
+  border-radius: inherit;
+  z-index: -1;
+  background-size: 400% 400%;
+  animation: neonPulse 3s ease-in-out infinite;
+  opacity: 0.3;
+}
+
+@keyframes neonPulse {
+  0%, 100% { 
+    background-position: 0% 50%;
+    opacity: 0.3;
+  }
+  50% { 
+    background-position: 100% 50%;
+    opacity: 0.6;
+  }
+}
+
+/* Dark Mode - Enhanced Best Value badge */
+.bg-gradient-to-r.from-green-500.to-emerald-500 {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: white !important;
+  font-weight: 700 !important;
+  border: 1px solid #059669 !important;
+  padding: 6px 16px !important;
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4), 0 0 20px rgba(16, 185, 129, 0.2) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;
+}
+
+/* Dark Mode - Enhanced Most Popular badge */
+.popular-badge {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  border: 1px solid #dc2626 !important;
+  padding: 4px 12px !important;
+  border-radius: 9999px !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4), 0 0 20px rgba(239, 68, 68, 0.2) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;
+}
+
+/* Custom Red Scrollbars for Light Mode */
+.light-mode ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.light-mode ::-webkit-scrollbar-track {
+  background: rgba(231, 76, 60, 0.1);
+  border-radius: 4px;
+}
+
+.light-mode ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e74c3c 0%, #c0392b 100%);
+  border-radius: 4px;
+  border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #c0392b 0%, #a93226 100%);
+}
+
+.light-mode ::-webkit-scrollbar-corner {
+  background: rgba(231, 76, 60, 0.1);
+}
+
+/* Firefox scrollbars for light mode */
+.light-mode * {
+  scrollbar-width: thin;
+  scrollbar-color: #e74c3c rgba(231, 76, 60, 0.1);
+}
+
+/* Light Mode Feature Comparison Table Fixes */
+.light-mode .feature-comparison-table,
+.light-mode .feature-comparison,
+.light-mode table,
+.light-mode .comparison-grid {
+  background: var(--card-bg) !important;
+  background-image: none !important;
+}
+
+/* Completely remove notebook lines from feature comparison grid and all child elements */
+.light-mode .feature-comparison-table *,
+.light-mode .feature-comparison *,
+.light-mode table *,
+.light-mode .comparison-grid * {
+  background-image: none !important;
+}
+
+/* Remove notebook lines from any container that might have them */
+.light-mode .feature-comparison-table::before,
+.light-mode .feature-comparison::before,
+.light-mode table::before,
+.light-mode .comparison-grid::before {
+  display: none !important;
+}
+
+.light-mode .feature-comparison-table .cyber-card::before,
+.light-mode .feature-comparison .cyber-card::before,
+.light-mode table .cyber-card::before,
+.light-mode .comparison-grid .cyber-card::before {
+  display: none !important;
+}
+
+/* Override any cyber-card background in tables */
+.light-mode .feature-comparison-table .cyber-card,
+.light-mode .feature-comparison .cyber-card,
+.light-mode table .cyber-card,
+.light-mode .comparison-grid .cyber-card {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.light-mode .feature-comparison-table .cyber-card *,
+.light-mode .feature-comparison .cyber-card *,
+.light-mode table .cyber-card *,
+.light-mode .comparison-grid .cyber-card * {
+  background-image: none !important;
+}
+
+/* Make X marks much darker and more visible */
+.light-mode .feature-comparison-table .text-red-400,
+.light-mode .feature-comparison .text-red-400,
+.light-mode table .text-red-400,
+.light-mode .feature-comparison-table .text-red-500,
+.light-mode .feature-comparison .text-red-500,
+.light-mode table .text-red-500 {
+  color: #dc2626 !important; /* Much darker red */
+  font-weight: 700 !important;
+  font-size: 18px !important;
+}
+
+/* Make check marks much greener and more visible */
+.light-mode .feature-comparison-table .text-green-400,
+.light-mode .feature-comparison .text-green-400,
+.light-mode table .text-green-400,
+.light-mode .feature-comparison-table .text-green-500,
+.light-mode .feature-comparison .text-green-500,
+.light-mode table .text-green-500 {
+  color: #16a34a !important; /* Much darker green */
+  font-weight: 700 !important;
+  font-size: 18px !important;
+}
+
+/* Fix any X or check icons specifically */
+.light-mode .feature-comparison-table svg,
+.light-mode .feature-comparison svg,
+.light-mode table svg {
+  filter: none !important;
+}
+
+/* Make table headers and text more readable */
+.light-mode .feature-comparison-table th,
+.light-mode .feature-comparison th,
+.light-mode table th,
+.light-mode .feature-comparison-table td,
+.light-mode .feature-comparison td,
+.light-mode table td {
+  color: #2c3e50 !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Remove paper texture from table cells completely */
+.light-mode .feature-comparison-table td,
+.light-mode .feature-comparison td,
+.light-mode table td,
+.light-mode .feature-comparison-table tr,
+.light-mode .feature-comparison tr,
+.light-mode table tr {
+  background-image: none !important;
+  background: transparent !important;
+}
+
+/* Remove the notebook-mode class styles since light-mode now handles it */
+
+/* Text clamping utilities */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
